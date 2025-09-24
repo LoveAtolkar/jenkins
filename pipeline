@@ -1,0 +1,31 @@
+pipeline {
+    agent {label 'my-slave'}
+    
+    stages{
+        
+        stage ('pull repo'){
+            steps{
+                sh ''' rm -rf sonar 
+                       git clone -b master https://github.com/cloudmaster2025/sonar.git
+                   '''   
+                 }
+              }
+              
+        stage ('install maven'){
+            steps{
+                sh ''' sudo yum update -y
+                       sudo yum install maven -y
+                   '''
+                 }
+              }
+              
+        stage('Build with Maven') {
+            steps {
+                dir('sonar') {
+                    sh 'mvn clean install'
+                }
+            }
+        }
+            
+    }
+}
